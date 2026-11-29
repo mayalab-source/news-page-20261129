@@ -7,6 +7,9 @@ Deterministic: no clock, no randomness, no external asset.
 """
 
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -331,6 +334,8 @@ right_note = "COMPILED 29 NOVEMBER 2026  ·  24:00 UTC"
 draw.text((W - M - draw.textlength(right_note, font=ff), 976),
           right_note, font=ff, fill=INK)
 
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(os.path.abspath(__file__))
+os.makedirs(outdir, exist_ok=True)
+out = os.path.join(outdir, "entry.png")
 img.save(out, "PNG")
-print("entry.png", img.size, img.mode)
+print("entry.png", img.size, img.mode, out)

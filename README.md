@@ -66,6 +66,14 @@ pip install -r requirements.txt   # pillow
 python3 main.py                   # writes entry.png next to main.py
 ```
 
+The make.fun grader runs `python3 -P -s /bot/main.py` with a read-only `/bot`
+and its own output directory, so the script writes to `$MAKEFUN_OUTPUT_DIR`
+when that variable is set (falling back to the script's own directory):
+
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/outtest python3 -P -s main.py
+```
+
 Environment used for the measured output: Python 3.11, Pillow 12.3.0,
 DejaVu Serif / DejaVu Sans (fallbacks: Liberation Serif / Sans).
 
